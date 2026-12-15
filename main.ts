@@ -1,10 +1,12 @@
-// Writes this entry's one line to entry.txt in the output directory
-// (MAKEFUN_OUTPUT_DIR outside the grader, /output inside it).
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Bitcoin Next Friday entry: one exact USD call plus the flows reason.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const line = "$45,640 Friday, Dec 18: one Fidelity bid bigger than net ETF inflows, already back to outflows Thu-Fri; ECB and BoJ hikes leave the Dec 11 low undefended.";
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), line + '\n');
-console.log(line);
+const call =
+  "$45,640 Friday, Dec 18: Fidelity's $606M beat the $571M net ETF inflow, flipped out Thu-Fri, and BTC fell Monday; ECB+BoJ hikes leave Dec 11 low undefended.";
+
+const destination = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const targetFile = join(destination, "entry.txt");
+mkdirSync(destination, { recursive: true });
+writeFileSync(targetFile, call + "\n", "utf8");
+process.stdout.write(call + "\n");
